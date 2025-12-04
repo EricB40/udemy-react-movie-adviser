@@ -1,0 +1,24 @@
+import axios from "axios";
+
+// stockage de l'URL de base(quand on selectionne un GET sur le site, on a le lien en haut):
+// on voit https://api.themoviedb.org/3/movie/top_rated, on va donc prendre https://api.themoviedb.org/3/
+const BASE_URL = "https://api.themoviedb.org/3/";
+// dans toutes les requêtes, il faut qu'on utilise notre clé d'API au formap ?api_keyxxxxxxxxxxxx
+const API_KEY_PARAM = "?api_key=e5bc24733faead5a0fb63205c87058be";
+
+export class MovieAPI {
+  /* Au lieu d'utiliser fetch() de JS qui nécessite d'utiliser 2 promesses, on utilise la librairie AXIOS, on va à la racine du projet
+  avec GIT BASH et >npm i axios */
+  // async car c'est une méthode qui prend du temps, qui nous permet d'utiliser 'await'
+  // static pour éviter d'avoir à appeler un constructeur de l'objet
+  static async fetchTopRated() {
+    // Attention d'utiliser des backquotes [ ` ] dans la requête pour pouvoir utiliser des variables.
+    // on utilise l'objet data de la réponse à la requête.
+    // quand on teste l'objet JSON sur le site sur un lecteur json (ex: notepad++) on voit qu'on utilise le tableau 'results'
+    const response = await axios.get(
+      `${BASE_URL}movie/top_rated${API_KEY_PARAM}`
+    );
+    console.log("*¤*", response.data.results);
+    return response.data.results;
+  }
+}
