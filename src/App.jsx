@@ -3,6 +3,11 @@ import { MovieAPI } from "./api/movie";
 import { BACKDROP_BASE_URL } from "./config";
 import "./global.css";
 import s from "./style.module.css";
+import { MovieDetail } from "./components/MovieDetail/MovieDetail";
+
+/* on utilise un useEffect pour éviter de refaire un fetch sur le serveur à chaque render */
+/* Il est interdit d'incorporer une fonction asynchrone directement dans le useEffect, c'est pourquoi on créee la fonction asynchrone
+fetchTopRated et on l'appele dans la fonction anonyme du useEffect, () => {fetchRopRated();} */
 
 export function App() {
   const [currentMovie, setCurrentMovie] = useState();
@@ -24,7 +29,7 @@ export function App() {
       className={s.main_container}
       style={{
         background: currentMovie
-          ? `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url("https://image.tmdb.org/t/p/original/zfbjgQE1uSd9wiPTX4VzsLi0rGG.jpg") no-repeat center / cover`
+          ? `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url("${BACKDROP_BASE_URL}${currentMovie.backdrop_path}") no-repeat center / cover`
           : "black",
       }}
     >
@@ -39,7 +44,9 @@ export function App() {
           </div>
         </div>
       </div>
-      <div className={s.movie_detail}>Details</div>
+      <div className={s.movie_detail}>
+        {currentMovie && <MovieDetail movie={currentMovie} />}
+      </div>
       <div className={s.recommandations}>Recommandations</div>
     </div>
   );
