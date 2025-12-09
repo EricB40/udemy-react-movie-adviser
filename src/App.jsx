@@ -4,6 +4,10 @@ import { BACKDROP_BASE_URL } from "./config";
 import "./global.css";
 import s from "./style.module.css";
 import { MovieDetail } from "./components/MovieDetail/MovieDetail";
+import { Logo } from "./components/Logo/Logo";
+import logo from "./assets/images/logo.png";
+/* Pour utiliser une image dans notre dossier assets/image, il suffit de l'importer de cette manière, et ce 'logo' se comporte
+comme une variable contenant le chemin d'accès */
 
 /* on utilise un useEffect pour éviter de refaire un fetch sur le serveur à chaque render */
 /* Il est interdit d'incorporer une fonction asynchrone directement dans le useEffect, c'est pourquoi on créee la fonction asynchrone
@@ -36,8 +40,11 @@ export function App() {
       <div className={s.header}>
         <div className="row">
           <div className="col-4">
-            <div>Logo</div>
-            <div>Subtitle</div>
+            <Logo
+              image={logo}
+              title="WhaToWatch"
+              subtitle="Find a movie you may like!"
+            />
           </div>
           <div className="col-sm-12 col-md-4">
             <input style={{ width: "100%" }} type="text"></input>
