@@ -17,12 +17,20 @@ fetchTopRated et on l'appele dans la fonction anonyme du useEffect, () => {fetch
 
 export function App() {
   const [currentMovie, setCurrentMovie] = useState();
+  const [recommendationList, setRecommendationList] = useState([]);
   const logoAlt = "the screen logo";
 
   async function fetchTopRated() {
     const topRated = await MovieAPI.fetchTopRated();
     if (topRated.length > 0) {
       setCurrentMovie(topRated[0]);
+    }
+  }
+
+  async function fetchRecommendationList(movieId) {
+    const recommendationList = await MovieAPI.fetchRecommandations(movieId);
+    if (recommendationList.length > 0) {
+      setRecommendationList(recommendationList.slice(0, 10));
     }
   }
 
@@ -33,7 +41,15 @@ export function App() {
   useEffect(() => {
     fetchTopRated();
   }, []);
-  console.log("----", currentMovie);
+  /* On crée aussi un useEffect qui va être à l'écoute de tout changement du currentMovie
+  pour mettre à jour la liste de recommendations, c'est à dire qui appellera la fonction fetchRecommendationList: */
+  useEffect(() => {
+    if (currentMovie) {
+      fetchRecommendationList(currentMovie.id);
+    }
+  }, [currentMovie]);
+
+  console.log("----", recommendationList);
   //? `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55), url("${BACKDROP_BASE_URL}${currentMovie.backdrop_path}") no-repeat center / cover"))`
   return (
     <div

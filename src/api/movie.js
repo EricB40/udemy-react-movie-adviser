@@ -10,7 +10,7 @@ import { BASE_URL, API_KEY_PARAM } from "../config.js";
 
 export class MovieAPI {
   /* Au lieu d'utiliser fetch() de JS qui nécessite d'utiliser 2 promesses, on utilise la librairie AXIOS, on va à la racine du projet
-  avec GIT BASH et >npm i axios -  on vérifier son istallation en checkant  package.json, on a bien la ligne "axios": "^1.13.2", */
+  avec GIT BASH et >npm i axios -  on vérifie son istallation en checkant  package.json, on a bien la ligne "axios": "^1.13.2", */
   // async car c'est une méthode qui prend du temps, qui nous permet d'utiliser 'await'
   // static pour éviter d'avoir à appeler un constructeur de l'objet
   static async fetchTopRated() {
@@ -21,6 +21,13 @@ export class MovieAPI {
       `${BASE_URL}movie/top_rated${API_KEY_PARAM}`
     );
 
+    return response.data.results;
+  }
+  // même type de fetch pour créer une liste de  recommandations(en rapport avec le film sélectionné), le lien sur le site Movies/Recommandations
+  static async fetchRecommandations(movieId) {
+    const response = await axios.get(
+      `${BASE_URL}movie/${movieId}/recommendations${API_KEY_PARAM}`
+    );
     return response.data.results;
   }
 }
