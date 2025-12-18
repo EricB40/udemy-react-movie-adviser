@@ -6,7 +6,7 @@ import s from "./style.module.css";
 import { MovieDetail } from "./components/MovieDetail/MovieDetail";
 import { Logo } from "./components/Logo/Logo";
 import logo from "./assets/images/logo.png";
-import { MovieListItem } from "./components/MovieListItem/MovieListItem";
+import { MovieList } from "./components/MovieList/MovieList";
 
 /* Pour utiliser une image dans notre dossier assets/image, il suffit de l'importer de cette manière, et ce 'logo' se comporte
 comme une variable contenant le chemin d'accès */
@@ -32,10 +32,6 @@ export function App() {
     if (recommendationList.length > 0) {
       setRecommendationList(recommendationList.slice(0, 10));
     }
-  }
-
-  function setMovieFromRecommendations(movie) {
-    alert(JSON.stringify(movie));
   }
 
   useEffect(() => {
@@ -78,12 +74,9 @@ export function App() {
       <div className={s.movie_detail}>
         {currentMovie && <MovieDetail movie={currentMovie} />}
       </div>
-      <div className={s.recommandations}>
-        {currentMovie && (
-          <MovieListItem
-            movie={currentMovie}
-            onClick={setMovieFromRecommendations}
-          />
+      <div className={s.recommendations}>
+        {recommendationList && recommendationList.length > 0 && (
+          <MovieList movieList={recommendationList} />
         )}
       </div>
     </div>

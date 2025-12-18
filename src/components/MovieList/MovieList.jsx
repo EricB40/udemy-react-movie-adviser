@@ -1,0 +1,19 @@
+import { MovieListItem } from "../MovieListItem/MovieListItem";
+import s from "./style.module.css";
+
+export function MovieList({ movieList }) {
+  return (
+    <>
+      <div className={s.title}>You may also like:</div>
+      <div className={s.list}>
+        {movieList.map((movie) => {
+          return (
+            <span className={s.list_element} key={movie.id}>
+              <MovieListItem movie={movie} onClick={() => ""} />
+            </span>
+          );
+        })}
+      </div>
+    </>
+  );
+}
