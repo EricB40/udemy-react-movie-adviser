@@ -1,7 +1,7 @@
 import { MovieListItem } from "../MovieListItem/MovieListItem";
 import s from "./style.module.css";
 
-export function MovieList({ movieList }) {
+export function MovieList({ movieList, onClickItem }) {
   return (
     <>
       <div className={s.title}>You may also like:</div>
@@ -9,7 +9,7 @@ export function MovieList({ movieList }) {
         {movieList.map((movie) => {
           return (
             <span className={s.list_element} key={movie.id}>
-              <MovieListItem movie={movie} onClick={() => ""} />
+              <MovieListItem movie={movie} onClick={onClickItem} />
             </span>
           );
         })}

@@ -76,7 +76,10 @@ export function App() {
       </div>
       <div className={s.recommendations}>
         {recommendationList && recommendationList.length > 0 && (
-          <MovieList movieList={recommendationList} />
+          <MovieList
+            movieList={recommendationList}
+            onClickItem={setCurrentMovie}
+          />
         )}
       </div>
     </div>

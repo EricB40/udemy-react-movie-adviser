@@ -1,6 +1,7 @@
 import { SMALL_IMG_COVER_BASE_URL } from "../../config";
 import s from "./style.module.css";
 
+/* below, onclick(movie) correspond à setCurrentMovie envoyé par App */
 export function MovieListItem({ movie, onClick }) {
   return (
     <div className={s.container} onClick={() => onClick(movie)}>
