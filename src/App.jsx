@@ -7,6 +7,7 @@ import { MovieDetail } from "./components/MovieDetail/MovieDetail";
 import { Logo } from "./components/Logo/Logo";
 import logo from "./assets/images/logo.png";
 import { MovieList } from "./components/MovieList/MovieList";
+import { SearchBar } from "./components/SearchBar/SearchBar";
 
 /* Pour utiliser une image dans notre dossier assets/image, il suffit de l'importer de cette manière, et ce 'logo' se comporte
 comme une variable contenant le chemin d'accès */
@@ -28,7 +29,7 @@ export function App() {
   }
 
   async function fetchRecommendationList(movieId) {
-    const recommendationList = await MovieAPI.fetchRecommandations(movieId);
+    const recommendationList = await MovieAPI.fetchRecommendations(movieId);
     if (recommendationList.length > 0) {
       setRecommendationList(recommendationList.slice(0, 10));
     }
@@ -66,8 +67,8 @@ export function App() {
               alt={logoAlt}
             />
           </div>
-          <div className="col-sm-12 col-md-4">
-            <input style={{ width: "100%" }} type="text"></input>
+          <div className="col-md-12 col-lg-4">
+            <SearchBar />
           </div>
         </div>
       </div>

@@ -24,7 +24,7 @@ export class MovieAPI {
     return response.data.results;
   }
   // même type de fetch pour créer une liste de  recommandations(en rapport avec le film sélectionné), le lien sur le site Movies/Recommandations
-  static async fetchRecommandations(movieId) {
+  static async fetchRecommendations(movieId) {
     const response = await axios.get(
       `${BASE_URL}movie/${movieId}/recommendations${API_KEY_PARAM}`
     );
