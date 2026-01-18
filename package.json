@@ -10,6 +10,7 @@
     "axios": "^1.13.2",
     "bootstrap-icons": "^1.13.1",
     "core-js": "^3.47.0",
+    "npm-check-updates": "^19.3.1",
     "react": "^19.2.0",
     "react-bootstrap-icons": "^1.8.4",
     "react-dom": "^19.2.0",
