@@ -6,7 +6,7 @@ export function MovieDetail({ movie }) {
 
   return (
     <div>
-      <div className={s.title}>{movie.original_title}</div>
+      <div className={s.title}>{movie.title}</div>
       <div className={s.rating_container}>
         <FiveStarRating rating={rating} />
         <div className={s.rating}>{rating}</div>

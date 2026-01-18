@@ -10,7 +10,7 @@ export function MovieListItem({ movie, onClick }) {
         alt={movie.original_title}
         src={SMALL_IMG_COVER_BASE_URL + movie.backdrop_path}
       />
-      <div className={s.title}>{movie.original_title}</div>
+      <div className={s.title}>{movie.title}</div>
     </div>
   );
 }
