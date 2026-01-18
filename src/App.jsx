@@ -22,16 +22,35 @@ export function App() {
   const logoAlt = "the screen logo";
 
   async function fetchTopRated() {
-    const topRated = await MovieAPI.fetchTopRated();
-    if (topRated.length > 0) {
-      setCurrentMovie(topRated[0]);
+    try {
+      const topRated = await MovieAPI.fetchTopRated();
+      if (topRated.length > 0) {
+        setCurrentMovie(topRated[0]);
+      }
+    } catch (err) {
+      alert("Erreur lors de la requête serveur");
     }
   }
 
   async function fetchRecommendationList(movieId) {
-    const recommendationList = await MovieAPI.fetchRecommendations(movieId);
-    if (recommendationList.length > 0) {
-      setRecommendationList(recommendationList.slice(0, 10));
+    try {
+      const recommendationList = await MovieAPI.fetchRecommendations(movieId);
+      if (recommendationList.length > 0) {
+        setRecommendationList(recommendationList.slice(0, 10));
+      }
+    } catch (err) {
+      alert("Erreur lors de la requête serveur");
+    }
+  }
+
+  async function searchMovie(searchString) {
+    try {
+      const searchResponse = await MovieAPI.fetchByTitle(searchString);
+      if (searchResponse.length > 0) {
+        setCurrentMovie(searchResponse[0]);
+      }
+    } catch (err) {
+      alert("Erreur lors de la requête serveur");
     }
   }
 
@@ -63,12 +82,12 @@ export function App() {
             <Logo
               image={logo}
               title="WhaToWatch"
-              subtitle="Find a movie you may like!"
+              subtitle="Trouvez le film que vous aimez!"
               alt={logoAlt}
             />
           </div>
           <div className="col-md-12 col-lg-4">
-            <SearchBar />
+            <SearchBar onSubmit={searchMovie} />
           </div>
         </div>
       </div>
